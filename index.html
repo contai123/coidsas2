@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pergunta Divertida</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 40px;
+      text-align: center;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+      padding: 0 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #sim {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #sim:hover {
+      background-color: #45a049;
+    }
+
+    #nao {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+      top: 0;
+      left: 120px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sou seu neguilho?</h1>
+  <div class="buttons">
+    <button id="sim">Sim 😄</button>
+    <button id="nao">Não 😜</button>
+  </div>
+
+  <script>
+    const btnSim = document.getElementById("sim");
+    const btnNao = document.getElementById("nao");
+
+    // Ação do botão SIM
+    btnSim.addEventListener("click", () => {
+      alert("Aeee! Eu também gosto muito de você 😄");
+      window.open("https://www.youtube.com/watch?v=HqxhfRuTs8E", "_blank");
+    });
+
+    // Função que move o botão NÃO para posição aleatória
+    function fugir() {
+      const largura = window.innerWidth - btnNao.offsetWidth;
+      const altura = window.innerHeight - btnNao.offsetHeight - 50;
+      const novoX = Math.random() * largura;
+      const novoY = Math.random() * altura;
+      btnNao.style.left = `${novoX}px`;
+      btnNao.style.top = `${novoY}px`;
+    }
+
+    // Faz o botão fugir no computador (mouse)
+    btnNao.addEventListener("mouseover", fugir);
+
+    // Faz o botão fugir no celular (toque)
+    btnNao.addEventListener("touchstart", fugir);
+  </script>
+</body>
+</html>
